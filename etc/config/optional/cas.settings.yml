@@ -1,5 +1,4 @@
-_core:
-  default_config_hash: W42TeamUFaYIcLMbvbx1hngcurDgrV8-Rh_iNsgeFJc
+langcode: en
 login_link_enabled: true
 login_link_label: 'Yale CAS Login for YSE Community'
 login_success_message: ''
@@ -12,7 +11,9 @@ server:
   verify: 1
   cert: /etc/pki/tls/certs/ca-bundle.crt
 gateway:
-  check_frequency: -2
+  enabled: false
+  recheck_time: 720
+  method: client_side
   paths:
     id: request_path
     negate: false
@@ -26,14 +27,16 @@ forced_login:
 user_accounts:
   prevent_normal_login: true
   auto_register: false
+  auto_register_follow_registration_policy: false
   email_assignment_strategy: 0
   email_hostname: yale.edu
   email_attribute: ''
   auto_assigned_roles: {  }
   restrict_password_management: true
   restrict_email_management: true
+  admin_bypass_password_email_restrictions: true
 error_handling:
-  login_failure_page: /user/login
+  login_failure_page: /
   message_validation_failure: 'There was a problem validating your login, please contact a site administrator.'
   message_no_local_account: 'You do not have an account on this website. Please contact a site administrator.'
   message_subscriber_denied_reg: 'You do not have access to log in to this website. Please contact a site administrator if you believe you should have access.'
