@@ -72,13 +72,14 @@ class CasLoginTest extends SageboyTestBase {
     $this->container->set('http_client', new Client([
       'handler' => HandlerStack::create(new MockHandler([new ServerResponse(200, [], $xml)])),
     ]));
+    $this->container->get('module_handler')->loadInclude('yse_sageboy', 'install');
+    yse_sageboy_install(FALSE);
+
     $response = $this->request('/casservice?ticket=ST-1');
     $this->assertSame(302, $response->getStatusCode());
-    // This is the default failure page of the CAS module.
-    $this->assertSame('/user/login', $response->headers->get('Location'));
+    // The login page would lead straight back to the CAS server.
+    $this->assertSame('/', $response->headers->get('Location'));
     $this->assertCount(1, $this->container->get('messenger')->messagesByType('error'));
-    // It leads straight back to the CAS server.
-    $this->assertCasRedirect($this->request('/user/login'));
   }
 
 }

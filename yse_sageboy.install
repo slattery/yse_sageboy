@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Install and update functions for the YSE Sageboy module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function yse_sageboy_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    _yse_sageboy_change_failure_page();
+  }
+}
+
+/**
+ * Show CAS login errors on the front page instead of returning to CAS.
+ */
+function yse_sageboy_update_11001(): void {
+  _yse_sageboy_change_failure_page();
+}
+
+/**
+ * Changes the CAS login failure page if it is the login page.
+ *
+ * This module sends the login page to CAS, so visitors would never see the
+ * error message, and could be sent back and forth.
+ */
+function _yse_sageboy_change_failure_page(): void {
+  $config = \Drupal::configFactory()->getEditable('cas.settings');
+  if ($config->get('error_handling.login_failure_page') === '/user/login') {
+    $config->set('error_handling.login_failure_page', '/')->save();
+  }
+}
