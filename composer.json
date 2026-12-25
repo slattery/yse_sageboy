@@ -1,6 +1,11 @@
 {
   "name": "slattery/yse_sageboy",
-  "description": "user login CAS replacements",
+  "description": "Sends the login page to CAS, and shows the normal login form at another address.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/cas": "^3",
+    "drupal/core": "^11.5"
+  }
 }
