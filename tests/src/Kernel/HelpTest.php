@@ -37,7 +37,7 @@ class HelpTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
-    $this->installConfig(['system', 'user']);
+    $this->installConfig(['system', 'user', 'cas']);
     $this->setUpCurrentUser([], ['access help pages']);
   }
 
