@@ -1,0 +1,18 @@
+---
+label: 'Logging in with CAS or a Drupal password'
+top_level: true
+---
+{% set form_url = render_var(url('yse_sageboy.sageboy_login')) %}
+{% set settings_url = render_var(url('cas.settings')) %}
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Log in with CAS, or with a Drupal user name and password if an account does not use CAS.{% endtrans %}</p>
+<h2>{% trans %}Logging in with CAS{% endtrans %}</h2>
+<p>{% trans %}Go to the normal login page. It sends you to the CAS server, and then back to the site.{% endtrans %}</p>
+<h2>{% trans %}Logging in with a Drupal password{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}Log out, or open a private browser window. The form is only for visitors who are not logged in.{% endtrans %}</li>
+  <li>{% trans %}Go to <code>{{ form_url }}</code>. No menu links to this address.{% endtrans %}</li>
+  <li>{% trans %}Enter the user name and password. Accounts that are linked to CAS can't use this form, unless the CAS settings allow it.{% endtrans %}</li>
+</ol>
+<h2>{% trans %}Showing login errors{% endtrans %}</h2>
+<p>{% trans %}If a CAS login fails, visitors see the reason on the <em>Login failure page</em> from the <a href="{{ settings_url }}">CAS settings</a>. Do not use the login page or a page that requires logging in, because visitors would return to CAS without seeing the error.{% endtrans %}</p>
