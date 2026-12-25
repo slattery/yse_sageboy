@@ -26,6 +26,26 @@ class CasLoginTest extends SageboyTestBase {
   }
 
   /**
+   * Tests that visitors come back to the page they wanted.
+   */
+  public function testDestinationIsKept(): void {
+    $this->assertCasRedirect(
+      $this->request('/user/login?destination=/node/5'),
+      ['destination' => '/node/5'],
+    );
+  }
+
+  /**
+   * Tests that users who are logged in go to the page they wanted.
+   */
+  public function testLoggedInUserWithDestination(): void {
+    $this->setUpCurrentUser();
+    $response = $this->request('/user/login?destination=/node/5');
+    $this->assertSame(302, $response->getStatusCode());
+    $this->assertStringEndsWith('/node/5', (string) $response->headers->get('Location'));
+  }
+
+  /**
    * Tests that users who are logged in go to their profile, as in core.
    */
   public function testLoggedInUser(): void {

@@ -1,4 +1,9 @@
 services:
+  yse_sageboy.login_destination_subscriber:
+    class: Drupal\yse_sageboy\EventSubscriber\LoginDestinationSubscriber
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }
   yse_sageboy.route_subscriber:
     class: Drupal\yse_sageboy\Routing\RouteSubscriber
     tags:
