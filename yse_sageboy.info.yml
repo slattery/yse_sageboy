@@ -1,9 +1,9 @@
-name: YSE Sageboy
+name: 'YSE Sageboy'
 type: module
-description: sends user.login route to CAS controller and places std login at sageboy/accessform
-package: YSE Contrib
-core_version_requirement: ^8.7.7 || ^9 || ^10
+description: 'Sends the login page to CAS, and shows the normal login form at /sageboy/accessform.'
+package: 'YSE Contrib'
+version: v3.0.0
+core_version_requirement: ^11.5
 dependencies:
-  - drupal:help
   - cas:cas
-
+  - drupal:user

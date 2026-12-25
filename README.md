@@ -1,35 +1,85 @@
 # YSE Sageboy
 
-Hooks Routes and Blocks to help with CAS/Admin/Anon user management.
+## Introduction
 
-## yse_sageboy.sageboy_login
+This module is for sites where people log in with CAS, but some accounts, such
+as an administrator's, still use a Drupal password.
 
-A route that shows the non-CAS user login at the route '/sageboy/accessform' in order to allow access to an admin user with regular credentials instead of CAS.
+- The normal login page, `/user/login`, sends visitors to the CAS server.
+- Drupal's own login form moves to `/sageboy/accessform`.
+- Core's JSON login address (`POST /user/login?_format=json`) is removed.
 
-Nothing increases security here, this is merely to stop bots from finding user login easily.
+This does not make the site more secure. It only makes the password form harder
+for bots to find.
 
-It is assumed that for sites with forced login set, only this route will allow for non-CAS login.
-
-TODO: make setting that shuts down the form completely
-TODO: make drush command for that
-TODO: make controller that would just send one-time-pass to a sageboy user email.
-TODO: get comfortable with terminus/drush one-time-pass for user 1
+It differs from the *Forced login* setting of the CAS module, which sends
+visitors to CAS from the pages you choose. With this module, visitors only go to
+CAS when they open the login page. You can use both together.
 
 
-## Drupal\yse_sageboy\Routing\RouteSubscriber
+## Requirements
 
-Intercepts the user.login route and swaps in the CAS controller.
+- Drupal 11.5 or later
+- PHP 8.3 or later
+- [CAS](https://www.drupal.org/project/cas) 3
 
-This measure allows for anon users to see error messages and take action, different from 'forced login' that not only forces CAS as the mechanism looks like it won't allow for a anon user moment.
 
-Can be used alongside 'forced login' where certain URLs may be forced.
+## Installation
 
-## yse_sageboy_form_user_login_form_alter
+Install as you would normally install a contributed Drupal module. For further
+information, see
+[Installing Drupal Modules](https://www.drupal.org/docs/extending-drupal/installing-drupal-modules).
 
-We add a wrapper to the user-login-form where in future we can put a settings driven message.
+Before you install it, make sure that you have an account that can log in with
+CAS or with a Drupal password.
 
-## notes
 
-Route for sageboy_login sets admin route to FALSE, allowing non-admin theme to take over markup.
+## Configuration
 
-Experimenting with CAS module settings for Gateway feature and Forced.
+The module has no settings of its own. Set up the CAS server at Administration »
+Configuration » People » CAS settings (`/admin/config/people/cas`).
+
+### Login failure page
+
+If a CAS login fails, for example because the person has no account on the site,
+the CAS module shows the reason on its *Login failure page*. By default that is
+`/user/login`, which this module sends back to CAS, so visitors would never see
+the reason.
+
+The module therefore changes this setting to the front page (`/`) when it is
+installed, and in a database update on existing sites. It does not change any
+other value. Export the configuration afterwards.
+
+Choose another page if the front page requires logging in, or is itself the
+login page. Uninstalling the module does not change the setting back.
+
+### Sample settings
+
+`etc/config/optional` has sample settings for CAS (with Yale's CAS server), CAS
+Attributes and User. Drupal does not install them. Compare them with your site's
+settings before you copy anything.
+
+
+## Logging in with a Drupal password
+
+Log out, and go to `/sageboy/accessform`. No menu links to this address. It also
+works in maintenance mode.
+
+Accounts that are linked to CAS can't use the form while *Prevent normal login*
+is on in the CAS settings.
+
+The form has a wrapper (`div.grid-container`) and a fixed heading. These are
+also added to the *User login* block. That block is a password form too, so
+remove it if you want to keep the form out of sight.
+
+
+## Ideas for later
+
+- A setting, and a Drush command, to turn the form off
+- A page that emails a one-time login link to the administrator
+- Settings for the heading and its classes
+
+
+## Maintainers
+
+- [slattery](https://github.com/slattery)
